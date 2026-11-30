@@ -81,6 +81,8 @@ nav a:hover {
     display: flex;
     justify-content: space-evenly;
 }
-a {}
+#madeby {
+    color: rgb(255, 255, 255);
+}
 
 

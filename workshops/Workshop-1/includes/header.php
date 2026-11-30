@@ -10,7 +10,9 @@
     
     <nav>
     <div class ="header">
-    <h1>The AppleVault</h1>
+    <h1>The TechVault</h1>
+    </div>
+    <br>
     <a  href="index.php">Home</a>
     <a href="https://google.com">Browse</a>
     </div>

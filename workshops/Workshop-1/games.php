@@ -8,27 +8,27 @@ include "includes/header.php"
  
     <div class="Grand Theft Auto VI">
         <img src="detail/images/gtavi.png" alt="" width="240px">
-        <a href="detail/gtavi.html">Buy - €349</a>
+        <a href="detail/gtavi.html">Buy - €79</a>
     </div>
      <div class="Grand Theft Auto V">
         <img src="detail/images/gtav.png" alt="" width="240px">
-        <a href="detail/gtav.html">Buy - €499</a>
+        <a href="detail/gtav.html">Buy - €39</a>
     </div>
      <div class="Red Dead Redemption II">
         <img src="detail/images/rdr2.png" alt="" width="170px">
-        <a href="detail/rdr2.html">Buy - €799</a>
+        <a href="detail/rdr2.html">Buy - €59</a>
     </div>
      <div class="cyberpunk 2077">
         <img src="detail/images/cyberpunk.png" alt="" width="300px">
-        <a href="detail/cyberpunk.html">Buy - €999</a>
+        <a href="detail/cyberpunk.html">Buy - €79</a>
     </div>
      <div class="Black Myth Wukong">
         <img src="detail/images/blackmyth.jpg" alt="" width="180px">
-        <a href="detail/blackmyth.html">Buy - €1249</a>
+        <a href="detail/blackmyth.html">Buy - €69</a>
     </div>
      <div class="The Last Of Us Part 2">
         <img src="detail/images/tlou2.jpg" alt="" width="220px">
-        <a href="detail/tlou2.html">Buy - €2129</a>
+        <a href="detail/tlou2.html">Buy - €59</a>
     </div>
     </div>
   </div>
