@@ -1,45 +1,28 @@
 <?php
-include "includes/header.php"
+$dir = "";
+include "includes/header.php";
 ?>
+
+    <?php
+include "includes/db2.php";
+$producten = $pdo->query("SELECT * FROM games")->fetchAll();
+?>
+
   <div id="middenstuk">
    <h1>Games </h1>
 
   <div class="naastelkaar">
  
-    <div class="Grand Theft Auto VI">
-        <img src="detail/images/gtavi.png" alt="" width="240px">
-        <a href="detail/gtavi.html">Buy - €79</a>
-    </div>
-     <div class="Grand Theft Auto V">
-        <img src="detail/images/gtav.png" alt="" width="240px">
-        <a href="detail/gtav.html">Buy - €39</a>
-    </div>
-     <div class="Red Dead Redemption II">
-        <img src="detail/images/rdr2.png" alt="" width="170px">
-        <a href="detail/rdr2.html">Buy - €59</a>
-    </div>
-     <div class="cyberpunk 2077">
-        <img src="detail/images/cyberpunk.png" alt="" width="300px">
-        <a href="detail/cyberpunk.html">Buy - €79</a>
-    </div>
-     <div class="Black Myth Wukong">
-        <img src="detail/images/blackmyth.jpg" alt="" width="180px">
-        <a href="detail/blackmyth.html">Buy - €69</a>
-    </div>
-     <div class="The Last Of Us Part 2">
-        <img src="detail/images/tlou2.jpg" alt="" width="220px">
-        <a href="detail/tlou2.html">Buy - €59</a>
-    </div>
+     <?php foreach ($producten as $product) { ?>
+        <div class="product">
+            <img src="detail/images/<?php echo $product['image']; ?>" alt="<?php echo $product['name']; ?>"width = 290px" ?>
+            <h3><?php echo $product['name']; ?></h3>
+            <p class="prijs">&euro; <?php echo number_format($product['price'], 2, ',', '.'); ?></p>
+            <a href="detail3.php?id=<?php echo $product['id']; ?>" class="knop">Bekijk</a>
+        </div>
+    <?php } ?>
     </div>
   </div>
    <div id="onderstuk">
 
-    <footer>
-        <p>&copy; AppleVault 1994</p>
-    <br>
-    <li><a href= "contact.html">Contact</a></li>
-    </footer>
-    </div>
-
-</body>
-</html>
+<?php include "includes/footer.php" ?>

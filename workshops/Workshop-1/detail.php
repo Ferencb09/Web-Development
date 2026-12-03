@@ -17,7 +17,9 @@ $dir = "";
         <div class="info">
             <h2><?php echo $product['name']; ?></h2>
             <p class="prijs">&euro; <?php echo number_format($product['price'], 2, ',', '.'); ?></p>
-            <p><?php echo $product['description']; ?></p>
+            <div id="beschrijving">
+                <p><?php echo $product['description']; ?></p>
+            </div>
             <a href="bestellen.php?id=<?php echo$product['id']; ?>" class="knop">Bestellen</a>
         </div>
     </div>

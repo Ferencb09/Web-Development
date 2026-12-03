@@ -67,9 +67,9 @@ nav a:hover {
     margin-top: -20px;
     background-color: beige;
 }
-/* #images{
+#images{
     width: 100px;
-} */
+}
 #images img {
     height: 400px;
     width: 400px;
@@ -83,6 +83,10 @@ nav a:hover {
 }
 #madeby {
     color: rgb(255, 255, 255);
+}
+
+.product{
+    width: 14%
 }
 
 
