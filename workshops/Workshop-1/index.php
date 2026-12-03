@@ -1,6 +1,10 @@
 <?php
-include "includes/header.php"
+$dir = "";
+include "includes/db.php";
+// Haal alle producten uit de database
+$producten = $pdo->query("SELECT * FROM products")->fetchAll();
 ?>
+<?php include "includes/header.php"; ?>
 
 
     <div id="middenstuk">

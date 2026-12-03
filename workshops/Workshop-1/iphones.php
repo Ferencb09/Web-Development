@@ -1,5 +1,11 @@
 <?php
+$dir = "";
 include "includes/header.php";
+?>
+
+    <?php
+include "includes/db.php";
+$producten = $pdo->query("SELECT * FROM products")->fetchAll();
 ?>
 
   <div id="middenstuk">
@@ -7,40 +13,16 @@ include "includes/header.php";
 
   <div class="naastelkaar">
  
-    <div class="iphone14">
-        <img src="detail/images/iphone14.jpg" alt="" width="200px">
-        <a href="detail/iphone14.html">Buy - €349</a>
-    </div>
-     <div class="iphone15">
-        <img src="detail/images/iphone15.jpg" alt="" width="200px">
-        <a href="detail/iphone15.html">Buy - €499</a>
-    </div>
-     <div class="iphone16">
-        <img src="detail/images/iphone16.jpg" alt="" width="200px">
-        <a href="detail/iphone16.html">Buy - €799</a>
-    </div>
-     <div class="iphone17">
-        <img src="detail/images/iphone17.jpg" alt="" width="200px">
-        <a href="detail/iphone17.html">Buy - €999</a>
-    </div>
-     <div class="iphone18">
-        <img src="detail/images/iphone18.jpg" alt="" width="250px">
-        <a href="detail/iphone18.html">Buy - €1249</a>
-    </div>
-     <div class="iphoneduo">
-        <img src="detail/images/iphoneduo.jpg" alt="" width="200px">
-        <a href="detail/iphoneduo.html">Buy - €2129</a>
-    </div>
+     <?php foreach ($producten as $product) { ?>
+        <div class="product">
+            <img src="detail/images/<?php echo $product['image']; ?>" alt="<?php echo $product['name']; ?>"width = 300px" ?>
+            <h3><?php echo $product['name']; ?></h3>
+            <p class="prijs">&euro; <?php echo number_format($product['price'], 2, ',', '.'); ?></p>
+            <a href="detail.php?id=<?php echo $product['id']; ?>" class="knop">Bekijk</a>
+        </div>
+    <?php } ?>
     </div>
   </div>
    <div id="onderstuk">
 
-    <footer>
-        <p>&copy; AppleVault 1994</p>
-    <br>
-    <li><a href= "contact.html">Contact</a></li>
-    </footer>
-    </div>
-
-</body>
-</html>
+<?php include "includes/footer.php" ?>
