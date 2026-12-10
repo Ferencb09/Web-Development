@@ -1,5 +1,5 @@
  <footer>
-        <p>&copy; AppleVault 1987</p>
+        <p>&copy; Ferrie Corp.</p>
     <br>
     <li><a href= "contact.php">Contact</a></li>
     </footer>

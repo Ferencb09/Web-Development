@@ -4,21 +4,24 @@ include "includes/header.php";
 ?>
 
     <?php
-include "includes/db2.php";
-$producten = $pdo->query("SELECT * FROM console")->fetchAll();
+include "includes/db.php";
+$stmt = $pdo->query("SELECT * FROM products WHERE category = 1");
+$producten = $stmt->fetchAll();
 ?>
 
   <div id="middenstuk">
-   <h1>Console's </h1>
+   <h1>Games </h1>
 
   <div class="naastelkaar">
  
      <?php foreach ($producten as $product) { ?>
         <div class="product">
-            <img src="detail/images/<?php echo $product['image']; ?>" alt="<?php echo $product['name']; ?>"width = 260px" ?>
+            <img src="detail/images/<?php echo $product['image']; ?>" alt="<?php echo $product['name']; ?>" width="260">
             <h3><?php echo $product['name']; ?></h3>
             <p class="prijs">&euro; <?php echo number_format($product['price'], 2, ',', '.'); ?></p>
-            <a href="detail2.php?id=<?php echo $product['id']; ?>" class="knop">Bekijk</a>
+            <a class="bekijk-knop" href="detail.php?id=<?= $product['id'] ?>">
+            Bekijk
+            </a>
         </div>
     <?php } ?>
     </div>

@@ -1,15 +1,16 @@
 <?php
-include "includes/db2.php";
+$dir = "";
+include "includes/db.php";
 $id = $_GET['id'] ?? 0;
 
-$stmt = $pdo->prepare("SELECT * FROM games WHERE id = ?");
+$stmt = $pdo->prepare("SELECT * FROM products WHERE id = ?");
 $stmt->execute([$id]);
 $product = $stmt->fetch();
-$dir = "";
 ?>
 <?php include "includes/header.php"; ?>
 
-<a href="consoles.php">&larr; Back to games</a>
+<div id="middenstuk">
+<a href="consoles.php">&larr; Terug naar alle sneakers</a>
 
 <?php if ($product) { ?>
     <div class="detail">
@@ -23,8 +24,12 @@ $dir = "";
             <a href="bestellen.php?id=<?php echo$product['id']; ?>" class="knop">Bestellen</a>
         </div>
     </div>
+</div>
 <?php } else { ?>
     <p>Dit product bestaat niet.</p>
 <?php } ?>
+<div id="onderstuk">
 
-<?php include "includes/footer.php"; ?>
+<?php
+include "includes/footer.php";
+?>

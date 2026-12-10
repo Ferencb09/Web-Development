@@ -5,7 +5,8 @@ include "includes/header.php";
 
     <?php
 include "includes/db.php";
-$producten = $pdo->query("SELECT * FROM products")->fetchAll();
+$stmt = $pdo->query("SELECT * FROM products WHERE category = 0");
+$producten = $stmt->fetchAll();
 ?>
 
   <div id="middenstuk">
@@ -15,10 +16,12 @@ $producten = $pdo->query("SELECT * FROM products")->fetchAll();
  
      <?php foreach ($producten as $product) { ?>
         <div class="product">
-            <img src="detail/images/<?php echo $product['image']; ?>" alt="<?php echo $product['name']; ?>"width = 300px" ?>
+            <img src="detail/images/<?php echo $product['image']; ?>" alt="<?php echo $product['name']; ?>" width="260">
             <h3><?php echo $product['name']; ?></h3>
             <p class="prijs">&euro; <?php echo number_format($product['price'], 2, ',', '.'); ?></p>
-            <a href="detail.php?id=<?php echo $product['id']; ?>" class="knop">Bekijk</a>
+            <a class="bekijk-knop" href="detail.php?id=<?= $product['id'] ?>">
+            Bekijk
+            </a>
         </div>
     <?php } ?>
     </div>
