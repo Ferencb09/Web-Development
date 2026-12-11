@@ -1,8 +1,8 @@
 <?php
 require_once __DIR__.'/includes/db.php';
 $id=(int)($_GET['id']??0);
-$stmt=$pdo->prepare("SELECT * FROM products WHERE id = ?");
-$stmt->execute([$id]); $product=$stmt->fetch();
+require_once __DIR__.'/includes/products.php';
+$product=findProduct($pdo,$id);
 $success=false; $error=''; $quantity=1;
 if(!$product) http_response_code(404);
 if($product && $_SERVER['REQUEST_METHOD']==='POST'){
@@ -23,6 +23,6 @@ $pageTitle='Bestellen'; $dir=''; include __DIR__.'/includes/header.php';
 <label for="quantity">Aantal</label><input id="quantity" name="quantity" type="number" min="1" max="99" value="<?= (int)$quantity ?>" required data-quantity>
 <label for="payment">Betaalmethode (simulatie)</label><select name="payment" id="payment" required><option value="iDEAL">iDEAL</option><option value="PayPal">PayPal</option><option value="Creditcard">Creditcard</option></select>
 <button class="button primary" type="submit">Demo-bestelling plaatsen →</button><a class="text-link" href="detail.php?id=<?= $id ?>">← Terug naar product</a></form>
-<aside class="panel order-summary"><span class="eyebrow">ORDER SUMMARY</span><h2>Overzicht</h2><div class="summary-product"><img src="<?= e(productImage($product)) ?>" alt=""><div><b><?= e($product['name']) ?></b><p><?= euro($product['price']) ?> per stuk</p></div></div><div class="summary-line"><span>Subtotaal</span><strong data-total data-unit="<?= e($product['price']) ?>"><?= euro($product['price']*$quantity) ?></strong></div><p class="muted">Geen echte transactie of verzending.</p></aside></div>
+<aside class="panel order-summary"><span class="eyebrow">ORDER SUMMARY</span><h2>Overzicht</h2><div class="summary-product"><img data-product-image src="<?= e(productImage($product)) ?>" alt=""><div><b><?= e($product['name']) ?></b><p><?= euro($product['price']) ?> per stuk</p></div></div><div class="summary-line"><span>Subtotaal</span><strong data-total data-unit="<?= e($product['price']) ?>"><?= euro($product['price']*$quantity) ?></strong></div><p class="muted">Geen echte transactie of verzending.</p></aside></div>
 <?php endif; ?></section>
 <?php include __DIR__.'/includes/footer.php'; ?>

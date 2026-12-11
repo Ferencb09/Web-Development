@@ -1,4 +1,9 @@
 (() => {
+  document.querySelectorAll('[data-product-image]').forEach(img => {
+    const fallback = () => { if (!img.dataset.failed) { img.dataset.failed = '1'; img.src = 'detail/images/placeholder.svg'; } };
+    img.addEventListener('error', fallback);
+    if (img.complete && img.naturalWidth === 0) fallback();
+  });
   const key = 'techvault-favorites-v1';
   let saved = new Set();
   try { const data = JSON.parse(localStorage.getItem(key) || '[]'); if (Array.isArray(data)) saved = new Set(data.map(String)); } catch (_) {}

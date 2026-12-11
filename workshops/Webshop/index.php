@@ -1,7 +1,13 @@
 <?php
 require_once __DIR__.'/includes/db.php';
 $pageTitle='Home'; $dir='';
-$featured=$pdo->query("SELECT * FROM products ORDER BY id DESC LIMIT 8")->fetchAll();
+require_once __DIR__.'/includes/products.php';
+$all=allProducts($pdo);
+$featured=[];
+foreach ([0,2,1] as $cat) {
+    $items=array_values(array_filter($all,function($p) use ($cat){return (int)$p['category']===$cat;}));
+    $featured=array_merge($featured,array_slice(array_reverse($items),0,$cat===1?4:2));
+}
 include __DIR__.'/includes/header.php';
 ?>
 <section class="shell hero">
@@ -12,7 +18,7 @@ include __DIR__.'/includes/header.php';
 <div class="hero-meta"><span>01 / SMARTPHONES</span><span>02 / CONSOLES</span><span>03 / GAMES</span></div></div>
 <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="hero-number">01</span><img src="detail/images/iphone15.jpg" alt="iPhone 15"><div class="art-label"><small>THE TECH COLLECTION</small><b>Find your next upgrade.</b></div></div>
 </section>
-<div class="shell perks"><div><b>01.</b><span>Alles op één plek<small>Drie techcategorieën</small></span></div><div><b>02.</b><span>Jouw favorieten<small>Bewaar je volgende upgrade</small></span></div><div><b>03.</b><span>Eenvoudig bestellen<small>Veilige demo zonder betaling</small></span></div></div>
+<div class="shell perks"><div><b>01.</b><span>Alles op één plek<small><?= count($all) ?> producten in drie categorieën</small></span></div><div><b>02.</b><span>Jouw favorieten<small>Bewaar je volgende upgrade</small></span></div><div><b>03.</b><span>Eenvoudig bestellen<small>Veilige demo zonder betaling</small></span></div></div>
 <section class="shell section"><div class="section-head"><div><span class="eyebrow">SHOP BY CATEGORY</span><h2>Wat zoek je?</h2></div><a class="text-link" href="producten.php">Bekijk alles →</a></div>
 <div class="category-grid">
 <?php foreach([['iPhones','Jouw dagelijkse upgrade','iphone15.jpg','iphones.php','01'],['Consoles','Speel op jouw manier','ps5.png','consoles.php','02'],['Games','Ontdek nieuwe werelden','gta6.png','games.php','03']] as $c): ?>
