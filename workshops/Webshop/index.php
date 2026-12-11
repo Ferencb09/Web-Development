@@ -1,9 +1,6 @@
 <?php
 $dir = "";
-include "includes/db.php";
-// Haal alle producten uit de database
-$producten = $pdo->query("SELECT * FROM products")->fetchAll();
-include "includes/header.php"; ?>
+require_once __DIR__ . '/includes/header.php'; ?>
 
 
     <div id="middenstuk">
@@ -33,5 +30,5 @@ include "includes/header.php"; ?>
     <div id="onderstuk">
 
 <?php
-include "includes/footer.php";
+require_once __DIR__ . '/includes/footer.php';
 ?>

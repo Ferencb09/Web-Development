@@ -1,10 +1,10 @@
 <?php
 $dir = "";
-include "includes/header.php";
+require_once __DIR__ . '/includes/header.php';
 ?>
 
     <?php
-include "includes/db.php";
+require_once __DIR__ . '/includes/db.php';
 $stmt = $pdo->query("SELECT * FROM products WHERE category = 0");
 $producten = $stmt->fetchAll();
 ?>
@@ -28,4 +28,4 @@ $producten = $stmt->fetchAll();
   </div>
    <div id="onderstuk">
 
-<?php include "includes/footer.php" ?>
+<?php require_once __DIR__ . '/includes/footer.php' ?>

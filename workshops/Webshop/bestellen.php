@@ -1,5 +1,5 @@
 <?php
-require_once 'includes/db.php';
+require_once __DIR__ . '/includes/db.php';
 
 $dir = "";
 
@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $success = true;
 }
 
-include 'includes/header.php';
+require_once __DIR__ . '/includes/header.php';
 ?>
 
 <div class="order-page">
@@ -89,4 +89,4 @@ include 'includes/header.php';
 </div>
 
 <div id="onderstuk">
-<?php include 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

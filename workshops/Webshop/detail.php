@@ -1,6 +1,6 @@
 <?php
 $dir = "";
-include "includes/db.php";
+require_once __DIR__ . '/includes/db.php';
 
 $id = $_GET['id'] ?? 0;
 
@@ -14,7 +14,7 @@ $back = [
     2 => 'consoles.php'
 ];
 
-include "includes/header.php";
+require_once __DIR__ . '/includes/header.php';
 ?>
 
 <div id="middenstuk">
@@ -58,4 +58,4 @@ include "includes/header.php";
 
 <div id="onderstuk">
 
-<?php include "includes/footer.php"; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>
