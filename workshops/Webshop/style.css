@@ -1,5 +1,5 @@
     body {
-        background-color: #658358;
+        background-color: #add8e6;
         color: rgb(0, 0, 0);
         margin: 0;
         padding: 0;
@@ -9,7 +9,7 @@
     }
     nav {
         height: 70px;
-        background-color: #658358;
+        background-color: #add8e6;
     }
     nav a {
         color: rgb(0, 0, 0);
@@ -75,7 +75,7 @@
         color: rgb(0, 0, 0)
     }
     #middenstuk{
-        background-color: rgb(255, 255, 255);
+        background-color: #add8e6;
         height: 700px;
     }
     #onderstuk{
