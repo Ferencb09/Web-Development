@@ -1,61 +1,18 @@
 <?php
-$dir = "";
-include "includes/db.php";
-
-$id = $_GET['id'] ?? 0;
-
-$stmt = $pdo->prepare("SELECT * FROM products WHERE id = ?");
-$stmt->execute([$id]);
-$product = $stmt->fetch();
-
-$back = [
-    0 => 'iphones.php',
-    1 => 'games.php',
-    2 => 'consoles.php'
-];
-
-include "includes/header.php";
+require_once __DIR__.'/includes/db.php';
+$id=(int)($_GET['id']??0);
+$stmt=$pdo->prepare("SELECT * FROM products WHERE id = ?");
+$stmt->execute([$id]); $product=$stmt->fetch();
+if (!$product) http_response_code(404);
+$pageTitle=$product?$product['name']:'Product niet gevonden'; $dir='';
+include __DIR__.'/includes/header.php';
 ?>
-
-<div id="middenstuk">
-
-    <a class="terug-knop" href="<?= $back[$product['category'] ?? -1] ?? 'index.php' ?>">
-        &larr; Terug naar producten
-    </a>
-
-    <?php if ($product) { ?>
-
-        <div class="product-detail">
-
-            <img src="detail/images/<?= htmlspecialchars($product['image']) ?>"
-                 alt="<?= htmlspecialchars($product['name']) ?>">
-
-            <div class="detail-info">
-
-                <h2><?= htmlspecialchars($product['name']) ?></h2>
-
-                <p class="detail-price">
-                    &euro; <?= number_format($product['price'], 2, ',', '.') ?>
-                </p>
-
-                <p><?= htmlspecialchars($product['description']) ?></p>
-
-                <a class="bestel-knop" href="bestellen.php?id=<?= $product['id'] ?>">
-                    Bestellen
-                </a>
-
-            </div>
-
-        </div>
-
-    <?php } else { ?>
-
-        <p>Dit product bestaat niet.</p>
-
-    <?php } ?>
-
-</div>
-
-<div id="onderstuk">
-
-<?php include "includes/footer.php"; ?>
+<section class="shell section">
+<?php if($product): $back=[0=>'iphones.php',1=>'games.php',2=>'consoles.php'][(int)$product['category']]??'producten.php'; ?>
+<div class="breadcrumb"><a href="index.php">Home</a> / <a href="<?= e($back) ?>"><?= e(categoryName($product['category'])) ?></a> / <?= e($product['name']) ?></div>
+<div class="detail-layout"><div class="detail-image"><img src="<?= e(productImage($product)) ?>" alt="<?= e($product['name']) ?>"></div>
+<div class="detail-copy"><span class="eyebrow"><?= e(categoryName($product['category'])) ?> / TECHVAULT</span><h1><?= e($product['name']) ?></h1><div class="detail-price"><?= euro($product['price']) ?></div><p class="description"><?= nl2br(e($product['description']??'')) ?></p>
+<div class="hero-actions"><a class="button primary" href="bestellen.php?id=<?= (int)$product['id'] ?>">Bestellen →</a><button type="button" class="button secondary" data-favorite="<?= (int)$product['id'] ?>" aria-pressed="false" data-favorite-text>♡ Bewaren</button></div><p class="muted">Demo-webshop · er wordt geen echte betaling uitgevoerd.</p></div></div>
+<?php else: ?><div class="empty-state"><h1>Product niet gevonden.</h1><a class="button primary" href="producten.php">Terug naar de collectie</a></div><?php endif; ?>
+</section>
+<?php include __DIR__.'/includes/footer.php'; ?>
