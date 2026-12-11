@@ -1,3 +1,22 @@
-<?php $dir=''; $pageTitle='Over & contact'; include __DIR__.'/includes/header.php'; ?>
-<section class="shell section"><span class="eyebrow">ABOUT THE VAULT</span><h1>Hallo, techliefhebber<span>.</span></h1><p class="lead">The TechVault is een demo-webshop voor smartphones, games en consoles.</p><div class="panel"><h2>Over deze webshop</h2><p>Een project van Ferrie Corp. Deze website is bedoeld om webdevelopment en het online bestelproces te demonstreren. Er worden geen echte bestellingen of betalingen verwerkt.</p><a class="button primary" href="producten.php">Ontdek de collectie →</a></div></section>
-<?php include __DIR__.'/includes/footer.php'; ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul>
+        <li><a href="index.php">HOME</a></li>
+
+    </ul>
+    <h1>CONTACT</h1>
+    <p>Tel: +31 6 13676369</p>
+    <p>Email: Ferenc3417@gmail.com</p>
+    <p>Address: Prins Bernhardstraat 5</p>
+    <p>Postcode: 3417 AD</p>
+    <footer>
+        <p>&copy; webdev 1994</p>
+    </footer>
+</body>
+</html>
